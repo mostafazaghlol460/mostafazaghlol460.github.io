@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Icon } from '../../shared/icon';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { CountUpDirective } from '../../shared/count-up.directive';
-import { PROFILE, SERVICES, STATS } from '../../data/portfolio.data';
+import { IMPACT, PROFILE, SERVICES, STATS } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-about',
@@ -21,7 +21,7 @@ import { PROFILE, SERVICES, STATS } from '../../data/portfolio.data';
             }
             <div class="quick">
               <div><app-icon name="pin" [size]="16" /> {{ p.location }}</div>
-              <div><app-icon name="briefcase" [size]="16" /> Software Engineer at Dxify</div>
+              <div><app-icon name="briefcase" [size]="16" /> Senior Software Engineer at Dxify</div>
               <div><app-icon name="globe" [size]="16" /> Arabic · English</div>
             </div>
           </div>
@@ -34,6 +34,25 @@ import { PROFILE, SERVICES, STATS } from '../../data/portfolio.data';
               </div>
             }
           </div>
+        </div>
+
+        <div class="impact" appReveal>
+          <div class="impact-head">
+            <span class="eyebrow">Impact</span>
+            <h3>Results, not just features</h3>
+          </div>
+          <ul>
+            @for (m of impact; track m.label; let i = $index) {
+              <li class="card hoverable">
+                <div class="icon-badge"><app-icon [name]="m.icon" [size]="20" /></div>
+                <div class="nums">
+                  @if (m.before) { <span class="before">{{ m.before }}</span><app-icon class="arrow" name="arrow-right" [size]="18" /> }
+                  <strong class="gradient-text">{{ m.after }}</strong>
+                </div>
+                <p>{{ m.label }}</p>
+              </li>
+            }
+          </ul>
         </div>
 
         <div class="services">
@@ -53,4 +72,5 @@ export class About {
   protected readonly p = PROFILE;
   protected readonly stats = STATS;
   protected readonly services = SERVICES;
+  protected readonly impact = IMPACT;
 }

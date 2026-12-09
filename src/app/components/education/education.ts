@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Icon } from '../../shared/icon';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { CERTIFICATIONS, EDUCATION, LANGUAGES } from '../../data/portfolio.data';
+import { COURSES, EDUCATION, LANGUAGES } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-education',
@@ -34,12 +34,12 @@ import { CERTIFICATIONS, EDUCATION, LANGUAGES } from '../../data/portfolio.data'
 
           <div class="side">
             <div class="card panel" appReveal="right">
-              <h3 class="panel-title"><app-icon name="award" [size]="20" /> Certifications</h3>
+              <h3 class="panel-title"><app-icon name="award" [size]="20" /> Courses</h3>
               <ul class="certs">
                 @for (c of certs; track c.title) {
                   <li>
                     <span class="seal"><app-icon name="check" [size]="14" /></span>
-                    <div><strong>{{ c.title }}</strong><small>{{ c.org }} · {{ c.date }}</small></div>
+                    <div><strong>{{ c.title }}</strong><small>{{ c.org }}</small></div>
                   </li>
                 }
               </ul>
@@ -64,6 +64,6 @@ import { CERTIFICATIONS, EDUCATION, LANGUAGES } from '../../data/portfolio.data'
 })
 export class Education {
   protected readonly education = EDUCATION;
-  protected readonly certs = CERTIFICATIONS;
+  protected readonly certs = COURSES;
   protected readonly languages = LANGUAGES;
 }

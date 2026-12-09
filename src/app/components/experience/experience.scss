@@ -107,6 +107,20 @@ h3 { font-size: clamp(1.15rem, 2.2vw, 1.35rem); margin-bottom: 6px; }
   }
 }
 
+.promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+}
+
 .summary { color: var(--muted); margin-bottom: 16px; }
 
 .points {

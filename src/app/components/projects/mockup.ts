@@ -74,12 +74,49 @@ import { MockupKind } from '../../data/portfolio.data';
               }
             </div>
           }
-          @case ('blog') {
-            <div class="blog">
-              <div class="feature"><span class="tag"></span><strong></strong></div>
-              <div class="posts">
-                @for (n of [1, 2, 3]; track n) {
-                  <div class="post"><div class="thumb"></div><div><span class="tag"></span><strong></strong><em></em></div></div>
+          @case ('docs') {
+            <aside class="side">
+              <b class="logo"></b>
+              @for (n of [1, 2, 3, 4]; track n) { <span [class.on]="n === 2"></span> }
+            </aside>
+            <div class="main">
+              <div class="docs-head"><strong></strong><b class="shield"></b></div>
+              @for (d of docRows; track $index) {
+                <div class="doc">
+                  <i class="file" [class]="'file f' + d"></i><span></span>
+                  <b class="lock"></b>
+                  <em class="sig" [class.done]="d !== 2"></em>
+                </div>
+              }
+              <div class="audit">
+                @for (n of [1, 2, 3, 4, 5, 6]; track n) { <span></span> }
+              </div>
+            </div>
+          }
+          @case ('flow') {
+            <div class="flow">
+              <div class="steps">
+                @for (s of flowSteps; track s; let last = $last) {
+                  <div class="step"><i></i><small>{{ s }}</small></div>
+                  @if (!last) { <span class="link"></span> }
+                }
+              </div>
+              <div class="timer-row">
+                <div class="tbox old"><small>Before</small><strong>3 days</strong></div>
+                <div class="tbox new"><small>After</small><strong>30 min</strong></div>
+              </div>
+            </div>
+          }
+          @case ('people') {
+            <div class="main">
+              <div class="tiles">
+                <div class="tile big"><em></em><strong class="num">1M+</strong></div>
+                <div class="tile"><em></em><strong></strong></div>
+                <div class="tile"><em></em><strong></strong></div>
+              </div>
+              <div class="rows">
+                @for (n of [1, 2, 3, 4]; track n) {
+                  <div class="row person"><i></i><span></span><b class="pill" [class]="'pill p' + n"></b></div>
                 }
               </div>
             </div>
@@ -94,4 +131,6 @@ export class Mockup {
   label = input<string>('Illustrated preview');
   protected readonly days = [0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0, 0, 2, 0, 0, 0, 3, 0, 0, 1, 0, 2, 0, 0, 1, 0, 3, 0];
   protected readonly roleNames = ['Doctor', 'Student', 'Company', 'Admin'];
+  protected readonly docRows = [1, 2, 3, 1];
+  protected readonly flowSteps = ['Request', 'iScore', 'Validate', 'Approve'];
 }

@@ -40,6 +40,9 @@ import { EXPERIENCE } from '../../data/portfolio.data';
                     <span class="period">{{ job.period }}</span>
                   </div>
                 </header>
+                @if (job.promotedFrom) {
+                  <p class="promo"><app-icon name="arrow-up" [size]="14" /> Promoted from {{ job.promotedFrom }}</p>
+                }
                 <p class="summary">{{ job.summary }}</p>
                 <ul class="points">
                   @for (pt of job.points; track $index) {

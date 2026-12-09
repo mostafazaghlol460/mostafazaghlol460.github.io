@@ -19,7 +19,7 @@ import { SKILL_GROUPS } from '../../data/portfolio.data';
 
         <div class="groups">
           @for (g of groups; track g.title; let i = $index) {
-            <article class="group card" appReveal [revealDelay]="(i % 2) * 120"
+            <article class="group card" appReveal [revealDelay]="(i % 3) * 100"
                      (pointermove)="track($event)">
               <div class="glow" aria-hidden="true"></div>
               <header>

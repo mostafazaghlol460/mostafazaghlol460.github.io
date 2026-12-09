@@ -41,8 +41,11 @@ import { Project } from '../../data/portfolio.data';
       <div class="body">
         <div class="meta">
           <span class="year">{{ project().year }}</span>
+          @if (project().metric) {
+            <span class="metric"><app-icon name="zap" [size]="13" /> {{ project().metric }}</span>
+          }
           @if (project().confidential) {
-            <span class="conf"><app-icon name="lock" [size]="13" /> Confidential client work — illustrated preview</span>
+            <span class="conf"><app-icon name="lock" [size]="13" /> Confidential work — illustrated preview</span>
           }
         </div>
         <h3 [id]="'pm-' + project().id">{{ project().title }}</h3>

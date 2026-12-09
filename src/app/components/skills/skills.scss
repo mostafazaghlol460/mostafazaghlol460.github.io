@@ -1,6 +1,6 @@
 .groups {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -52,7 +52,11 @@ h3 { font-size: 1.2rem; }
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
+  .groups { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
   .groups { grid-template-columns: 1fr; }
   .group { padding: 24px 20px; }
 }

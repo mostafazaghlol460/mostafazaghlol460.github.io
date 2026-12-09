@@ -46,6 +46,9 @@
           <div class="content">
             <div class="top">
               <span class="year">{{ p.year }}</span>
+              @if (p.metric) {
+                <span class="metric"><app-icon name="zap" [size]="12" /> {{ p.metric }}</span>
+              }
               <span class="open"><app-icon name="arrow-right" [size]="18" /></span>
             </div>
             <h3>{{ p.title }}</h3>
