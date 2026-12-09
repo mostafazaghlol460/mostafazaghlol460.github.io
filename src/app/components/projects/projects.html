@@ -1,0 +1,73 @@
+<section id="projects" class="section">
+  <div class="container">
+    <div class="head">
+      <div class="section-head" appReveal>
+        <span class="eyebrow">Portfolio</span>
+        <h2>Selected <span class="gradient-text">projects</span></h2>
+        <p>Enterprise platforms, full-stack systems and front-end builds. Tap any project for details and demo videos.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter projects" appReveal>
+        @for (f of filters; track f.id) {
+          <button type="button" role="tab" [class.active]="filter() === f.id" [attr.aria-selected]="filter() === f.id"
+                  (click)="filter.set(f.id)">
+            {{ f.label }} <span class="n">{{ count(f.id) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (p of visible(); track p.id; let i = $index) {
+        <article class="project card" [class.wide]="p.wide && filter() === 'all'"
+                 appReveal [revealDelay]="(i % 3) * 90" tabindex="0" role="button"
+                 [attr.aria-label]="'Open details for ' + p.title"
+                 (click)="openProject(p)" (keydown.enter)="openProject(p)" (keydown.space)="openProject(p); $event.preventDefault()">
+          <div class="media">
+            @if (p.image) {
+              <img [src]="p.image" [alt]="p.title + ' screenshot'" loading="lazy" decoding="async" width="1214" height="612" />
+            } @else if (p.mockup) {
+              <app-mockup [kind]="p.mockup" [label]="p.title + ' illustrated preview'" />
+            }
+            <div class="badges">
+              <span class="badge">{{ categoryLabel(p.category) }}</span>
+              @if (p.confidential) {
+                <span class="badge lock"><app-icon name="lock" [size]="12" /> Confidential</span>
+              }
+            </div>
+            @if (p.video) {
+              <button type="button" class="play" (click)="openProject(p, true, $event)" [attr.aria-label]="'Play ' + p.title + ' demo video'">
+                <app-icon name="play" [size]="22" />
+              </button>
+            }
+            <div class="shine" aria-hidden="true"></div>
+          </div>
+
+          <div class="content">
+            <div class="top">
+              <span class="year">{{ p.year }}</span>
+              <span class="open"><app-icon name="arrow-right" [size]="18" /></span>
+            </div>
+            <h3>{{ p.title }}</h3>
+            <p class="tagline">{{ p.tagline }}</p>
+            <ul class="tech">
+              @for (t of p.tech.slice(0, 4); track t) { <li class="chip">{{ t }}</li> }
+              @if (p.tech.length > 4) { <li class="chip more">+{{ p.tech.length - 4 }}</li> }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="more-cta" appReveal>
+      <p>Want to see the code?</p>
+      <a class="btn ghost" [href]="github" target="_blank" rel="noopener">
+        <app-icon name="github" [size]="18" /> Browse my GitHub <app-icon class="slide" name="arrow-right" [size]="16" />
+      </a>
+    </div>
+  </div>
+</section>
+
+@if (selected(); as p) {
+  <app-project-modal [project]="p" [autoplay]="selectedPlay()" (closed)="selected.set(null)" />
+}

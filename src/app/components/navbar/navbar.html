@@ -1,0 +1,57 @@
+<header class="nav" [class.scrolled]="scrolled()" [class.menu-open]="open()">
+  <div class="progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
+  <nav class="container bar" aria-label="Main">
+    <a href="#home" class="brand" (click)="go('home', $event)" aria-label="Back to top">
+      <span class="logo">MZ</span>
+      <span class="brand-text">Mostafa<span class="dot">.</span></span>
+    </a>
+
+    <ul class="links">
+      @for (l of links; track l.id) {
+        <li>
+          <a [href]="'#' + l.id" [class.active]="active() === l.id" (click)="go(l.id, $event)">{{ l.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <div class="actions">
+      <button class="icon-btn theme" type="button" (click)="theme.toggle()"
+              [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="18" />
+      </button>
+      <a class="btn primary sm hire" [href]="profile.cv" download>
+        <app-icon name="download" [size]="16" /> Resume
+      </a>
+      <button class="icon-btn burger" type="button" (click)="open.set(!open())"
+              [attr.aria-expanded]="open()" aria-controls="mobile-menu" aria-label="Toggle menu">
+        <app-icon [name]="open() ? 'x' : 'menu'" [size]="20" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div id="mobile-menu" class="drawer" [class.open]="open()" [attr.aria-hidden]="!open()">
+    <ul>
+      @for (l of links; track l.id; let i = $index) {
+        <li [style.transition-delay]="open() ? 60 + i * 45 + 'ms' : '0ms'">
+          <a [href]="'#' + l.id" [class.active]="active() === l.id" (click)="go(l.id, $event)"
+             [attr.tabindex]="open() ? 0 : -1">
+            <span class="num">0{{ i + 1 }}</span>{{ l.label }}
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="drawer-foot">
+      <a class="btn primary" [href]="profile.cv" download [attr.tabindex]="open() ? 0 : -1">
+        <app-icon name="download" [size]="18" /> Download Resume
+      </a>
+      <div class="socials">
+        <a class="icon-btn" [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"
+           [attr.tabindex]="open() ? 0 : -1"><app-icon name="linkedin" [size]="18" /></a>
+        <a class="icon-btn" [href]="profile.github" target="_blank" rel="noopener" aria-label="GitHub"
+           [attr.tabindex]="open() ? 0 : -1"><app-icon name="github" [size]="18" /></a>
+        <a class="icon-btn" [href]="'mailto:' + profile.email" aria-label="Email"
+           [attr.tabindex]="open() ? 0 : -1"><app-icon name="mail" [size]="18" /></a>
+      </div>
+    </div>
+</div>

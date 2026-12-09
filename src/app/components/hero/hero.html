@@ -1,0 +1,85 @@
+<section id="home" class="hero">
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="grid"></div>
+  </div>
+
+  <div class="container inner">
+    <div class="copy">
+      <div class="status">
+        <span class="pulse"></span> Open to new opportunities
+      </div>
+
+      <h1>
+        <span class="hello">Hi, I'm</span>
+        <span class="name gradient-text">{{ p.name }}</span>
+      </h1>
+
+      <p class="role" [attr.aria-label]="p.roles.join(', ')">
+        <span class="typed" aria-hidden="true">{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+
+      <p class="intro">{{ p.intro }}</p>
+
+      <div class="ctas">
+        <a href="#projects" class="btn primary" (click)="scrollTo('projects', $event)">
+          View my work <app-icon class="slide" name="arrow-right" [size]="18" />
+        </a>
+        <a [href]="p.cv" class="btn ghost" download>
+          <app-icon name="download" [size]="18" /> Download CV
+        </a>
+      </div>
+
+      <div class="meta">
+        <div class="socials">
+          <a class="icon-btn" [href]="p.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+            <app-icon name="linkedin" [size]="18" />
+          </a>
+          <a class="icon-btn" [href]="p.github" target="_blank" rel="noopener" aria-label="GitHub profile">
+            <app-icon name="github" [size]="18" />
+          </a>
+          <a class="icon-btn" [href]="'mailto:' + p.email" aria-label="Send email">
+            <app-icon name="mail" [size]="18" />
+          </a>
+        </div>
+        <span class="loc"><app-icon name="pin" [size]="16" /> {{ p.location }}</span>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="frame">
+        <div class="ring" aria-hidden="true"></div>
+        <div class="photo">
+          <img [src]="p.photo" [alt]="'Portrait of ' + p.name" width="800" height="1000" fetchpriority="high" />
+        </div>
+
+        <div class="float f1" aria-hidden="true">
+          <span class="tech net">.NET</span>
+          <div><strong>.NET Core 10</strong><small>C# · Web API</small></div>
+        </div>
+        <div class="float f2" aria-hidden="true">
+          <span class="tech ng">A</span>
+          <div><strong>Angular</strong><small>TypeScript · RxJS</small></div>
+        </div>
+        <div class="float f3">
+          <strong class="big gradient-text">{{ years }}+</strong>
+          <small>Years building<br />production software</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-hint" (click)="scrollTo('about', $event)" aria-label="Scroll to about section">
+    <span class="mouse"><span></span></span>
+  </a>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      @for (t of marquee; track $index) {
+        <span class="item">{{ t }}</span>
+      }
+    </div>
+  </div>
+</section>

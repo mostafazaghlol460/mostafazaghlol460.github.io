@@ -1,0 +1,58 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.group {
+  padding: 30px;
+  overflow: hidden;
+
+  &:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  &:hover .glow { opacity: 1; }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(139, 92, 246, 0.14), transparent 60%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+h3 { font-size: 1.2rem; }
+
+.count { font-size: 0.82rem; color: var(--dim); }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  position: relative;
+}
+
+.chip {
+  font-size: 0.86rem;
+  padding: 7px 14px;
+  transition: color 0.25s, border-color 0.25s, background 0.25s, transform 0.25s var(--ease);
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 860px) {
+  .groups { grid-template-columns: 1fr; }
+  .group { padding: 24px 20px; }
+}
